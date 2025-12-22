@@ -1,11 +1,2122 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>PakePlus</title>
-    </head>
-    <body>
-        PakePlus
-    </body>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新年愿望池 - 许下你的新年愿望</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            min-height: 100vh;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            height: calc(100vh - 40px);
+            background-color: rgba(255, 255, 255, 0.93);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #ff6b6b;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .header-icon {
+            font-size: 2.2rem;
+            color: #d32f2f;
+        }
+        
+        .header-title {
+            color: #d32f2f;
+            font-size: 2.4rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .subtitle {
+            color: #555;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .page-container {
+            display: flex;
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page {
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .hidden {
+            display: none;
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            background: linear-gradient(to bottom right, #ffffff, #f9f9f9);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            width: 100%;
+        }
+        
+        .form-container h2 {
+            color: #d32f2f;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 800;
+            color: #444;
+            font-size: 1.2rem;
+            letter-spacing: 0.3px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: border 0.3s;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: #ff6b6b;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(to right, #ff6b6b, #ff8e53);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; /* 按钮保持原字体 */
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            box-shadow: 0 5px 15px rgba(54, 209, 220, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 8px 20px rgba(54, 209, 220, 0.6);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+        }
+        
+        .btn-danger:hover {
+            box-shadow: 0 8px 20px rgba(255, 65, 108, 0.6);
+        }
+        
+        .wish-pool-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .counter {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            color: #555;
+            flex-shrink: 0;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .counter span {
+            font-weight: 900;
+            color: #d32f2f;
+            font-size: 1.4rem;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .wish-bubbles-container {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            overflow: hidden;
+            border-radius: 15px;
+            background-color: rgba(255, 255, 255, 0.7);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+        }
+        
+        .wish-bubble {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-radius: 50%;
+            padding: 20px;
+            box-shadow: 
+                inset 0 0 20px rgba(255, 255, 255, 0.5),
+                0 8px 25px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1);
+            z-index: 1;
+            overflow: hidden;
+            word-wrap: break-word;
+            /* 初始状态不可见 */
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        
+        .wish-bubble:hover {
+            transform: scale(1.05);
+            z-index: 10;
+            box-shadow: 
+                inset 0 0 25px rgba(255, 255, 255, 0.7),
+                0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .wish-bubble::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8) 1%, transparent 20%);
+            z-index: -1;
+        }
+        
+        .wish-content {
+            font-size: 1.2rem;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            font-weight: 800;
+            z-index: 2;
+            color: #333;
+            letter-spacing: 0.3px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .wish-author {
+            font-weight: 900;
+            text-align: center;
+            color: rgba(0, 0, 0, 0.9);
+            font-style: italic;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(0, 0, 0, 0.1);
+            z-index: 2;
+            width: 100%;
+            letter-spacing: 0.2px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* 气泡不规则运动动画 */
+        @keyframes floatBubble1 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(40px, -30px) rotate(5deg); }
+            50% { transform: translate(20px, -60px) rotate(10deg); }
+            75% { transform: translate(-30px, -40px) rotate(5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        
+        @keyframes floatBubble2 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-50px, -20px) rotate(-3deg); }
+            40% { transform: translate(-30px, -50px) rotate(-6deg); }
+            60% { transform: translate(40px, -30px) rotate(-3deg); }
+            80% { transform: translate(20px, -10px) rotate(0deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        
+        @keyframes floatBubble3 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            30% { transform: translate(30px, -40px) rotate(8deg); }
+            50% { transform: translate(10px, -70px) rotate(15deg); }
+            70% { transform: translate(-40px, -50px) rotate(8deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        
+        @keyframes floatBubble4 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-60px, -10px) rotate(-5deg); }
+            50% { transform: translate(-40px, -40px) rotate(-10deg); }
+            75% { transform: translate(20px, -20px) rotate(-5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        
+        @keyframes floatBubble5 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(50px, -10px) rotate(3deg); }
+            40% { transform: translate(30px, -40px) rotate(6deg); }
+            60% { transform: translate(-20px, -60px) rotate(3deg); }
+            80% { transform: translate(-40px, -20px) rotate(0deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        
+        /* 气泡缓慢出现动画 */
+        @keyframes bubbleAppear {
+            0% { 
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            70% { 
+                opacity: 0.7;
+                transform: scale(1.1);
+            }
+            100% { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* 气泡缓慢消失动画 */
+        @keyframes bubbleDisappear {
+            0% { 
+                opacity: 1;
+                transform: scale(1);
+            }
+            30% { 
+                opacity: 0.7;
+                transform: scale(1.1);
+            }
+            100% { 
+                opacity: 0;
+                transform: scale(0.5);
+            }
+        }
+        
+        /* 气泡删除动画 */
+        @keyframes bubbleDelete {
+            0% { 
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+            30% { 
+                opacity: 0.7;
+                transform: scale(1.2) rotate(5deg);
+            }
+            70% { 
+                opacity: 0.3;
+                transform: scale(0.8) rotate(-5deg);
+            }
+            100% { 
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+        }
+        
+        /* 气泡脉动效果（增强版） */
+        @keyframes bubblePulse {
+            0% { 
+                transform: scale(1);
+                box-shadow: 
+                    inset 0 0 20px rgba(255, 255, 255, 0.5),
+                    0 8px 25px rgba(0, 0, 0, 0.15);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 
+                    inset 0 0 25px rgba(255, 255, 255, 0.7),
+                    0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+            100% { 
+                transform: scale(1);
+                box-shadow: 
+                    inset 0 0 20px rgba(255, 255, 255, 0.5),
+                    0 8px 25px rgba(0, 0, 0, 0.15);
+            }
+        }
+        
+        /* 气泡呼吸效果（柔和版） */
+        @keyframes bubbleBreathe {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            50% { 
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+        }
+        
+        /* 抽奖滚动效果样式 */
+        .lottery-rolling-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 700px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            z-index: 1002;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+        }
+        
+        .lottery-rolling-container.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .rolling-title {
+            color: #d32f2f;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+        
+        .rolling-display {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 10px;
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+        
+        .rolling-list {
+            position: absolute;
+            width: 100%;
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+        
+        .rolling-item {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            background: white;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            transition: all 0.3s ease;
+        }
+        
+        .rolling-item:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .rolling-item.active {
+            background: linear-gradient(to right, #ffeb3b, #ffc107);
+            color: #d32f2f;
+            font-weight: 900;
+            box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+        }
+        
+        .rolling-item-author {
+            font-weight: 800;
+            color: #d32f2f;
+            font-style: italic;
+        }
+        
+        .rolling-indicator {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 60px;
+            border-top: 3px solid #ff6b6b;
+            border-bottom: 3px solid #ff6b6b;
+            pointer-events: none;
+            z-index: 2;
+            background: rgba(255, 107, 107, 0.1);
+        }
+        
+        .rolling-timer {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+        
+        .rolling-timer span {
+            font-size: 2rem;
+            animation: timerPulse 1s infinite;
+        }
+        
+        @keyframes timerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .rolling-status {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #666;
+            margin-top: 15px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .rolling-progress {
+            width: 100%;
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .rolling-progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 5px;
+        }
+        
+        .lottery-section {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 10px;
+        }
+        
+        .lottery-title {
+            color: #d32f2f;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .selected-wish {
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            margin: 15px auto;
+            max-width: 600px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            animation: pulse 2s infinite;
+            border: 3px solid #ff6b6b;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 107, 107, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+        }
+        
+        .selected-wish-content {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .selected-wish-author {
+            font-size: 1.2rem;
+            font-weight: 900;
+            text-align: right;
+            color: #d32f2f;
+            letter-spacing: 0.2px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .empty-pool {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 1.3rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .fireworks {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: fireworkExplode 1.5s ease-out forwards;
+        }
+        
+        @keyframes fireworkExplode {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        
+        .bubble-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .bubble-popup.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .popup-content {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #333;
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .popup-author {
+            font-weight: 900;
+            text-align: right;
+            color: #d32f2f;
+            font-style: italic;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            letter-spacing: 0.2px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .popup-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        /* 愿望查看界面按钮缩小 */
+        .popup-actions .btn {
+            padding: 10px 25px;
+            font-size: 1rem;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        .confirmation-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            transition: transform 0.3s ease;
+        }
+        
+        .confirmation-modal.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .modal-title {
+            color: #d32f2f;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .modal-content {
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: #555;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+        
+        /* 确认弹窗按钮也相应缩小 */
+        .modal-actions .btn {
+            padding: 10px 25px;
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+                margin: 10px;
+                height: calc(100vh - 20px);
+            }
+            
+            .header-title {
+                font-size: 2rem;
+            }
+            
+            .header-icon {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .form-container h2 {
+                font-size: 1.8rem;
+            }
+            
+            .wish-bubble {
+                padding: 15px;
+            }
+            
+            .wish-content {
+                font-size: 1rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .bubble-popup {
+                padding: 30px 20px 20px;
+            }
+            
+            .popup-content {
+                font-size: 1.2rem;
+            }
+            
+            .confirmation-modal {
+                padding: 20px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .popup-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .popup-actions .btn {
+                width: 100%;
+            }
+            
+            .lottery-title {
+                font-size: 1.5rem;
+            }
+            
+            .selected-wish-content {
+                font-size: 1.1rem;
+            }
+            
+            .lottery-rolling-container {
+                padding: 20px;
+            }
+            
+            .rolling-display {
+                height: 200px;
+            }
+            
+            .rolling-item {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .rolling-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <i class="fas fa-gifts header-icon"></i>
+                <div class="header-title">新年愿望池</div>
+            </div>
+            <p class="subtitle">许下你的新年愿望，看看大家的梦想，还有机会参与幸运抽奖！</p>
+        </header>
+        
+        <div class="page-container">
+            <!-- 愿望提交页面 -->
+            <div class="page" id="submit-page">
+                <div class="form-container">
+                    <h2>许下你的新年愿望</h2>
+                    <form id="wish-form">
+                        <div class="form-group">
+                            <label for="nickname">你的昵称：</label>
+                            <input type="text" id="nickname" placeholder="请输入你的昵称" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="wish">你的新年愿望：</label>
+                            <textarea id="wish" placeholder="写下你的新年愿望吧！可以是关于事业、家庭、健康、旅行、学习等任何方面的期望..." required></textarea>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <button type="submit" class="btn">
+                                <i class="fas fa-paper-plane"></i> 提交愿望并前往愿望池
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- 愿望池页面 -->
+            <div class="page hidden" id="wish-pool-page">
+                <div class="wish-pool-container">
+                    <div class="counter">目前共有 <span id="wish-count">0</span> 个愿望在愿望池中浮动</div>
+                    
+                    <div class="wish-bubbles-container" id="wish-bubbles-container">
+                        <!-- 愿望气泡将通过JavaScript动态生成 -->
+                        <div class="empty-pool" id="empty-pool-message">
+                            <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 15px; color: #ccc;"></i>
+                            <p>愿望池还是空的，快许下第一个新年愿望吧！</p>
+                        </div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="btn" id="add-more-btn">
+                            <i class="fas fa-plus-circle"></i> 我也要许愿
+                        </button>
+                        <button class="btn btn-secondary" id="lottery-btn">
+                            <i class="fas fa-gift"></i> 幸运抽奖
+                        </button>
+                        <button class="btn btn-danger" id="clear-all-btn">
+                            <i class="fas fa-trash-alt"></i> 清空愿望池
+                        </button>
+                    </div>
+                    
+                    <div class="lottery-section hidden" id="lottery-section">
+                        <h3 class="lottery-title">🎉 恭喜！抽中幸运愿望 🎉</h3>
+                        <div class="selected-wish">
+                            <div class="selected-wish-content" id="selected-wish-content"></div>
+                            <div class="selected-wish-author" id="selected-wish-author"></div>
+                        </div>
+                        <button class="btn" id="draw-again-btn">
+                            <i class="fas fa-redo"></i> 再抽一次
+                        </button>
+                        <button class="btn btn-secondary" id="close-lottery-btn">
+                            <i class="fas fa-times"></i> 关闭抽奖
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 气泡详情弹出层（包含删除功能） -->
+    <div class="overlay" id="overlay"></div>
+    <div class="bubble-popup" id="bubble-popup">
+        <div class="popup-content" id="popup-content"></div>
+        <div class="popup-author" id="popup-author"></div>
+        <div class="popup-actions">
+            <button class="btn btn-danger" id="delete-wish-btn">
+                <i class="fas fa-trash-alt"></i> 删除这个愿望
+            </button>
+            <button class="btn btn-secondary" id="close-details-btn">
+                <i class="fas fa-times"></i> 关闭
+            </button>
+        </div>
+    </div>
+    
+    <!-- 确认清空弹窗 -->
+    <div class="confirmation-modal" id="confirmation-modal">
+        <h3 class="modal-title"><i class="fas fa-exclamation-triangle"></i> 确认清空愿望池</h3>
+        <div class="modal-content">
+            您确定要清空整个愿望池吗？这个操作将删除所有愿望，且无法恢复！
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" id="cancel-clear-btn">
+                <i class="fas fa-times"></i> 取消
+            </button>
+            <button class="btn btn-danger" id="confirm-clear-btn">
+                <i class="fas fa-trash-alt"></i> 确认清空
+            </button>
+        </div>
+    </div>
+    
+    <!-- 抽奖滚动效果界面 -->
+    <div class="lottery-rolling-container" id="lottery-rolling-container">
+        <h2 class="rolling-title">🎯 正在抽奖中...</h2>
+        <div class="rolling-timer">剩余时间: <span id="rolling-timer">10</span> 秒</div>
+        <div class="rolling-progress">
+            <div class="rolling-progress-bar" id="rolling-progress-bar"></div>
+        </div>
+        <div class="rolling-display">
+            <div class="rolling-indicator"></div>
+            <div class="rolling-list" id="rolling-list">
+                <!-- 滚动列表将通过JavaScript动态生成 -->
+            </div>
+        </div>
+        <div class="rolling-status" id="rolling-status">正在快速滚动愿望列表...</div>
+    </div>
+    
+    <div class="fireworks" id="fireworks"></div>
+    
+    <!-- 音频元素 - 使用在线音效 -->
+    <audio id="submit-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-magic-sparkles-3009.mp3" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+    
+    <audio id="lottery-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+    
+    <audio id="rolling-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-scroll-selection-305.mp3" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+    
+    <audio id="result-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+    
+    <audio id="slowdown-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-magic-sparkles-3009.mp3" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+    
+    <script>
+        // 愿望数据存储
+        let wishes = [];
+        let bubbles = [];
+        let bubbleTimers = [];
+        let currentWishId = null; // 当前查看的愿望ID
+        
+        // 抽奖相关变量
+        let scrollPosition = 0;
+        let scrollSpeed = 0;
+        let timeRemaining = 10;
+        let scrollInterval;
+        let timerInterval;
+        let rollingWishes = []; // 存储用于滚动的随机愿望
+        let selectedWishIndex = -1; // 最终选中的愿望索引
+        let isRolling = false; // 是否正在滚动
+        let itemHeight = 60; // 每个列表项的高度
+        
+        // 滚动阶段
+        const ROLLING_PHASES = {
+            ACCELERATE: 'accelerate',  // 0-3秒：加速阶段
+            CRUISE: 'cruise',          // 3-7秒：匀速阶段
+            DECELERATE: 'decelerate'   // 7-10秒：减速阶段
+        };
+        let currentPhase = ROLLING_PHASES.ACCELERATE;
+        
+        // 音频元素
+        const submitSound = document.getElementById('submit-sound');
+        const lotterySound = document.getElementById('lottery-sound');
+        const rollingSound = document.getElementById('rolling-sound');
+        const resultSound = document.getElementById('result-sound');
+        const slowdownSound = document.getElementById('slowdown-sound');
+        
+        // 气泡颜色方案
+        const bubbleColors = [
+            'linear-gradient(135deg, #ff9a9e, #fad0c4)',
+            'linear-gradient(135deg, #a1c4fd, #c2e9fb)',
+            'linear-gradient(135deg, #ffecd2, #fcb69f)',
+            'linear-gradient(135deg, #84fab0, #8fd3f4)',
+            'linear-gradient(135deg, #d4fc79, #96e6a1)',
+            'linear-gradient(135deg, #a6c0fe, #f68084)',
+            'linear-gradient(135deg, #fccb90, #d57eeb)',
+            'linear-gradient(135deg, #e0c3fc, #8ec5fc)',
+            'linear-gradient(135deg, #fddb92, #d1fdff)',
+            'linear-gradient(135deg, #f6d365, #fda085)'
+        ];
+        
+        // 气泡浮动动画
+        const bubbleAnimations = [
+            'floatBubble1',
+            'floatBubble2',
+            'floatBubble3',
+            'floatBubble4',
+            'floatBubble5'
+        ];
+        
+        // DOM元素
+        const submitPage = document.getElementById('submit-page');
+        const wishPoolPage = document.getElementById('wish-pool-page');
+        const wishForm = document.getElementById('wish-form');
+        const wishBubblesContainer = document.getElementById('wish-bubbles-container');
+        const emptyPoolMessage = document.getElementById('empty-pool-message');
+        const addMoreBtn = document.getElementById('add-more-btn');
+        const lotteryBtn = document.getElementById('lottery-btn');
+        const clearAllBtn = document.getElementById('clear-all-btn');
+        const lotterySection = document.getElementById('lottery-section');
+        const selectedWishContent = document.getElementById('selected-wish-content');
+        const selectedWishAuthor = document.getElementById('selected-wish-author');
+        const drawAgainBtn = document.getElementById('draw-again-btn');
+        const closeLotteryBtn = document.getElementById('close-lottery-btn');
+        const wishCount = document.getElementById('wish-count');
+        const fireworksContainer = document.getElementById('fireworks');
+        const bubblePopup = document.getElementById('bubble-popup');
+        const overlay = document.getElementById('overlay');
+        const closeDetailsBtn = document.getElementById('close-details-btn');
+        const popupContent = document.getElementById('popup-content');
+        const popupAuthor = document.getElementById('popup-author');
+        const deleteWishBtn = document.getElementById('delete-wish-btn');
+        const confirmationModal = document.getElementById('confirmation-modal');
+        const cancelClearBtn = document.getElementById('cancel-clear-btn');
+        const confirmClearBtn = document.getElementById('confirm-clear-btn');
+        const lotteryRollingContainer = document.getElementById('lottery-rolling-container');
+        const rollingList = document.getElementById('rolling-list');
+        const rollingTimer = document.getElementById('rolling-timer');
+        const rollingStatus = document.getElementById('rolling-status');
+        const rollingProgressBar = document.getElementById('rolling-progress-bar');
+        
+        // 从本地存储加载愿望
+        function loadWishes() {
+            const storedWishes = localStorage.getItem('newYearWishes');
+            if (storedWishes) {
+                wishes = JSON.parse(storedWishes);
+            }
+            updateWishPool();
+        }
+        
+        // 保存愿望到本地存储
+        function saveWishes() {
+            localStorage.setItem('newYearWishes', JSON.stringify(wishes));
+        }
+        
+        // 播放音效
+        function playSound(soundElement, loop = false) {
+            // 检查浏览器是否支持音频
+            if (soundElement && typeof soundElement.play === 'function') {
+                // 重置音频到开始位置
+                soundElement.currentTime = 0;
+                soundElement.loop = loop;
+                // 播放音频
+                soundElement.play().catch(e => {
+                    console.log('音频播放失败:', e);
+                });
+            }
+        }
+        
+        // 停止音效
+        function stopSound(soundElement) {
+            if (soundElement && typeof soundElement.pause === 'function') {
+                soundElement.pause();
+                soundElement.currentTime = 0;
+            }
+        }
+        
+        // 生成随机颜色
+        function getRandomColor() {
+            return bubbleColors[Math.floor(Math.random() * bubbleColors.length)];
+        }
+        
+        // 生成随机大小（直径在120px到250px之间，根据愿望数量调整）
+        function getRandomSize() {
+            // 愿望越多，气泡越小，以便容纳更多气泡
+            const baseSize = Math.max(100, 250 - wishes.length * 3);
+            return Math.floor(Math.random() * (baseSize - 80)) + 80;
+        }
+        
+        // 生成随机位置
+        function getRandomPosition(size) {
+            const containerWidth = wishBubblesContainer.clientWidth;
+            const containerHeight = wishBubblesContainer.clientHeight;
+            
+            // 确保气泡不会超出容器边界
+            const maxX = containerWidth - size;
+            const maxY = containerHeight - size;
+            
+            // 随机位置，但确保在容器内
+            const x = Math.floor(Math.random() * Math.max(0, maxX));
+            const y = Math.floor(Math.random() * Math.max(0, maxY));
+            
+            return { x, y };
+        }
+        
+        // 获取随机动画
+        function getRandomAnimation() {
+            return bubbleAnimations[Math.floor(Math.random() * bubbleAnimations.length)];
+        }
+        
+        // 获取随机动画时长（10-25秒）
+        function getRandomDuration() {
+            return (Math.random() * 15 + 10).toFixed(2);
+        }
+        
+        // 获取随机消失/出现间隔（8-20秒）
+        function getRandomFadeInterval() {
+            return Math.floor(Math.random() * 12000) + 8000;
+        }
+        
+        // 创建气泡元素
+        function createBubbleElement(wish, index) {
+            const bubble = document.createElement('div');
+            bubble.className = 'wish-bubble';
+            bubble.dataset.index = index;
+            bubble.dataset.wishId = wish.id;
+            
+            // 如果愿望已被抽中，添加特殊样式
+            if (wish.drawn) {
+                bubble.style.boxShadow = 
+                    'inset 0 0 20px rgba(255, 255, 255, 0.5), 0 8px 25px rgba(0, 0, 0, 0.15), 0 0 0 3px #ffd700';
+                bubble.style.opacity = '0.7';
+            }
+            
+            // 随机大小
+            const size = getRandomSize();
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            
+            // 随机位置
+            const position = getRandomPosition(size);
+            bubble.style.left = `${position.x}px`;
+            bubble.style.top = `${position.y}px`;
+            
+            // 随机颜色
+            bubble.style.background = wish.color || getRandomColor();
+            
+            // 随机浮动动画
+            const animation = getRandomAnimation();
+            const duration = getRandomDuration();
+            
+            // 应用出现动画
+            bubble.style.animation = `bubbleAppear 1.2s ease-out forwards, ${animation} ${duration}s infinite`;
+            
+            // 应用脉动效果
+            const pulseDelay = Math.random() * 2;
+            bubble.style.animation += `, bubblePulse ${3 + Math.random() * 2}s ease-in-out ${pulseDelay}s infinite`;
+            
+            // 应用呼吸效果
+            const breatheDelay = Math.random() * 5;
+            bubble.style.animation += `, bubbleBreathe ${5 + Math.random() * 3}s ease-in-out ${breatheDelay}s infinite`;
+            
+            // 创建愿望内容（限制长度以适应气泡）
+            const content = document.createElement('div');
+            content.className = 'wish-content';
+            
+            // 根据气泡大小调整文字长度
+            let maxLength = 30;
+            if (size > 200) maxLength = 50;
+            else if (size > 160) maxLength = 40;
+            
+            const displayText = wish.text.length > maxLength 
+                ? wish.text.substring(0, maxLength) + '...' 
+                : wish.text;
+            content.textContent = displayText;
+            
+            // 创建作者信息
+            const author = document.createElement('div');
+            author.className = 'wish-author';
+            author.innerHTML = `<i class="fas fa-user"></i> ${wish.author}`;
+            
+            // 组装气泡
+            bubble.appendChild(content);
+            bubble.appendChild(author);
+            
+            // 点击气泡查看完整愿望
+            bubble.addEventListener('click', () => {
+                showWishPopup(wish);
+            });
+            
+            return bubble;
+        }
+        
+        // 为气泡设置消失/出现循环
+        function setupBubbleFadeCycle(bubble, index) {
+            const fadeInterval = getRandomFadeInterval();
+            
+            // 清除现有定时器（如果存在）
+            if (bubbleTimers[index]) {
+                clearTimeout(bubbleTimers[index]);
+            }
+            
+            // 设置消失定时器
+            bubbleTimers[index] = setTimeout(() => {
+                // 应用消失动画
+                bubble.style.animation = `bubbleDisappear 2s ease-in-out forwards`;
+                
+                // 消失后重新出现
+                setTimeout(() => {
+                    // 移动到新位置
+                    const size = parseInt(bubble.style.width);
+                    const position = getRandomPosition(size);
+                    bubble.style.left = `${position.x}px`;
+                    bubble.style.top = `${position.y}px`;
+                    
+                    // 随机浮动动画
+                    const animation = getRandomAnimation();
+                    const duration = getRandomDuration();
+                    
+                    // 应用出现动画
+                    bubble.style.animation = `bubbleAppear 1.5s ease-out forwards, ${animation} ${duration}s infinite`;
+                    
+                    // 应用脉动效果
+                    const pulseDelay = Math.random() * 2;
+                    bubble.style.animation += `, bubblePulse ${3 + Math.random() * 2}s ease-in-out ${pulseDelay}s infinite`;
+                    
+                    // 应用呼吸效果
+                    const breatheDelay = Math.random() * 5;
+                    bubble.style.animation += `, bubbleBreathe ${5 + Math.random() * 3}s ease-in-out ${breatheDelay}s infinite`;
+                    
+                    // 重新设置消失/出现循环
+                    setupBubbleFadeCycle(bubble, index);
+                }, 2000); // 等待消失动画完成
+                
+            }, fadeInterval);
+        }
+        
+        // 显示愿望详情弹窗
+        function showWishPopup(wish) {
+            currentWishId = wish.id;
+            popupContent.textContent = wish.text;
+            popupAuthor.textContent = `—— ${wish.author}`;
+            bubblePopup.classList.add('active');
+            overlay.classList.add('active');
+        }
+        
+        // 删除当前查看的愿望
+        function deleteCurrentWish() {
+            if (!currentWishId) return;
+            
+            // 找到对应的气泡
+            const bubbleElement = document.querySelector(`.wish-bubble[data-wish-id="${currentWishId}"]`);
+            const wishIndex = wishes.findIndex(wish => wish.id === currentWishId);
+            
+            if (wishIndex !== -1 && bubbleElement) {
+                // 播放删除动画
+                bubbleElement.style.animation = `bubbleDelete 0.8s ease-out forwards`;
+                
+                // 动画结束后从DOM中移除气泡
+                setTimeout(() => {
+                    // 从愿望数组中删除对应愿望
+                    wishes.splice(wishIndex, 1);
+                    
+                    // 从气泡数组中删除
+                    const bubbleIndex = bubbles.indexOf(bubbleElement);
+                    if (bubbleIndex !== -1) {
+                        bubbles.splice(bubbleIndex, 1);
+                        
+                        // 清除对应的定时器
+                        if (bubbleTimers[bubbleIndex]) {
+                            clearTimeout(bubbleTimers[bubbleIndex]);
+                            bubbleTimers.splice(bubbleIndex, 1);
+                        }
+                    }
+                    
+                    // 从DOM中移除气泡
+                    if (bubbleElement.parentNode) {
+                        bubbleElement.remove();
+                    }
+                    
+                    // 保存到本地存储
+                    saveWishes();
+                    
+                    // 更新愿望计数
+                    wishCount.textContent = wishes.length;
+                    
+                    // 如果愿望池为空，显示空状态
+                    if (wishes.length === 0) {
+                        emptyPoolMessage.classList.remove('hidden');
+                    }
+                    
+                    // 如果抽奖区域显示的是被删除的愿望，隐藏抽奖区域
+                    const selectedAuthor = selectedWishAuthor.textContent;
+                    const deletedWish = wishes.find(wish => `—— ${wish.author}` === selectedAuthor);
+                    if (!deletedWish && lotterySection.classList.contains('hidden') === false) {
+                        lotterySection.classList.add('hidden');
+                    }
+                    
+                    // 关闭弹窗
+                    bubblePopup.classList.remove('active');
+                    overlay.classList.remove('active');
+                    currentWishId = null;
+                    
+                }, 800); // 等待动画完成
+            }
+        }
+        
+        // 清空所有愿望
+        function clearAllWishes() {
+            // 隐藏确认弹窗
+            confirmationModal.classList.remove('active');
+            overlay.classList.remove('active');
+            
+            // 为所有气泡播放删除动画
+            bubbles.forEach((bubble, index) => {
+                // 清除对应的定时器
+                if (bubbleTimers[index]) {
+                    clearTimeout(bubbleTimers[index]);
+                }
+                
+                // 播放删除动画
+                bubble.style.animation = `bubbleDelete 0.8s ease-out forwards`;
+                
+                // 动画结束后从DOM中移除气泡
+                setTimeout(() => {
+                    if (bubble.parentNode) {
+                        bubble.remove();
+                    }
+                }, 800 + (index * 50)); // 错开删除动画时间
+            });
+            
+            // 清空数组
+            wishes = [];
+            bubbles = [];
+            bubbleTimers = [];
+            
+            // 保存到本地存储
+            saveWishes();
+            
+            // 更新愿望计数
+            wishCount.textContent = wishes.length;
+            
+            // 显示空状态
+            emptyPoolMessage.classList.remove('hidden');
+            
+            // 隐藏抽奖区域
+            lotterySection.classList.add('hidden');
+            
+            // 关闭任何打开的弹窗
+            bubblePopup.classList.remove('active');
+            currentWishId = null;
+            
+            // 创建删除特效
+            createClearEffect();
+        }
+        
+        // 创建清空特效
+        function createClearEffect() {
+            // 创建多个小气泡向上飘散的动画
+            for (let i = 0; i < 20; i++) {
+                const miniBubble = document.createElement('div');
+                miniBubble.style.position = 'absolute';
+                miniBubble.style.width = '15px';
+                miniBubble.style.height = '15px';
+                miniBubble.style.borderRadius = '50%';
+                miniBubble.style.background = getRandomColor();
+                miniBubble.style.boxShadow = '0 0 10px rgba(255,255,255,0.5)';
+                
+                // 随机起始位置在愿望池容器内
+                const containerRect = wishBubblesContainer.getBoundingClientRect();
+                const startX = Math.random() * containerRect.width;
+                const startY = containerRect.height;
+                
+                miniBubble.style.left = `${startX}px`;
+                miniBubble.style.top = `${startY}px`;
+                
+                wishBubblesContainer.appendChild(miniBubble);
+                
+                // 动画：向上飘散并消失
+                const animation = miniBubble.animate([
+                    { transform: 'translateY(0) scale(1)', opacity: 1 },
+                    { transform: `translateY(-${containerRect.height + 100}px) scale(0.5)`, opacity: 0 }
+                ], {
+                    duration: 1500 + Math.random() * 1000,
+                    easing: 'cubic-bezier(0.2, 0.8, 0.4, 1)'
+                });
+                
+                // 动画结束后移除元素
+                animation.onfinish = () => {
+                    if (miniBubble.parentNode) {
+                        miniBubble.remove();
+                    }
+                };
+            }
+        }
+        
+        // 更新愿望池显示
+        function updateWishPool() {
+            wishBubblesContainer.innerHTML = '';
+            bubbles = [];
+            // 清除所有定时器
+            bubbleTimers.forEach(timer => {
+                if (timer) clearTimeout(timer);
+            });
+            bubbleTimers = [];
+            
+            wishCount.textContent = wishes.length;
+            
+            if (wishes.length === 0) {
+                emptyPoolMessage.classList.remove('hidden');
+                return;
+            }
+            
+            emptyPoolMessage.classList.add('hidden');
+            
+            // 创建愿望气泡
+            wishes.forEach((wish, index) => {
+                const bubble = createBubbleElement(wish, index);
+                wishBubblesContainer.appendChild(bubble);
+                bubbles.push(bubble);
+                
+                // 设置气泡消失/出现循环
+                setupBubbleFadeCycle(bubble, index);
+            });
+            
+            // 定期重新排列气泡，避免重叠
+            setTimeout(rearrangeBubbles, 1000);
+        }
+        
+        // 重新排列气泡以避免重叠
+        function rearrangeBubbles() {
+            const containerWidth = wishBubblesContainer.clientWidth;
+            const containerHeight = wishBubblesContainer.clientHeight;
+            
+            bubbles.forEach((bubble, index) => {
+                const size = parseInt(bubble.style.width);
+                const position = getRandomPosition(size);
+                
+                // 平滑移动到新位置
+                bubble.style.transition = 'left 2s ease, top 2s ease';
+                bubble.style.left = `${position.x}px`;
+                bubble.style.top = `${position.y}px`;
+                
+                // 移除过渡效果，让动画继续控制运动
+                setTimeout(() => {
+                    bubble.style.transition = '';
+                }, 2000);
+            });
+        }
+        
+        // 创建烟花效果
+        function createFireworks(count = 15) {
+            fireworksContainer.innerHTML = '';
+            
+            for (let i = 0; i < count; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                
+                // 随机颜色
+                const colors = ['#ff6b6b', '#ff8e53', '#36d1dc', '#5b86e5', '#d32f2f', '#ffeb3b'];
+                firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // 随机位置
+                firework.style.left = `${Math.random() * 100}%`;
+                firework.style.top = `${80 + Math.random() * 15}%`;
+                
+                // 随机大小
+                const size = Math.random() * 8 + 3;
+                firework.style.width = `${size}px`;
+                firework.style.height = `${size}px`;
+                
+                // 随机动画延迟
+                firework.style.animationDelay = `${Math.random() * 0.5}s`;
+                
+                fireworksContainer.appendChild(firework);
+                
+                // 动画结束后移除元素
+                setTimeout(() => {
+                    if (firework.parentNode) {
+                        firework.remove();
+                    }
+                }, 1500);
+            }
+        }
+        
+        // 获取未被抽中的愿望
+        function getAvailableWishes() {
+            return wishes.filter(wish => !wish.drawn);
+        }
+        
+        // 随机打乱数组（Fisher-Yates洗牌算法）
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+        
+        // 计算滚动速度曲线
+        function calculateSpeed(elapsedTime) {
+            if (elapsedTime <= 3) {
+                // 前3秒：加速阶段，从0加速到15px/帧
+                currentPhase = ROLLING_PHASES.ACCELERATE;
+                return (elapsedTime / 3) * 15;
+            } else if (elapsedTime <= 7) {
+                // 3-7秒：匀速阶段，保持15px/帧
+                currentPhase = ROLLING_PHASES.CRUISE;
+                return 15;
+            } else {
+                // 7-10秒：减速阶段，从15px/帧减速到0
+                currentPhase = ROLLING_PHASES.DECELERATE;
+                const remainingTime = 10 - elapsedTime;
+                return (remainingTime / 3) * 15;
+            }
+        }
+        
+        // 创建抽奖滚动效果
+        function startLotteryRolling() {
+            if (isRolling) return;
+            isRolling = true;
+            
+            // 播放抽奖音效
+            playSound(lotterySound);
+            
+            // 重置滚动变量
+            scrollPosition = 0;
+            scrollSpeed = 0;
+            timeRemaining = 10;
+            rollingWishes = [];
+            selectedWishIndex = -1;
+            currentPhase = ROLLING_PHASES.ACCELERATE;
+            
+            // 显示滚动界面
+            lotteryRollingContainer.classList.add('active');
+            overlay.classList.add('active');
+            
+            // 清空滚动列表
+            rollingList.innerHTML = '';
+            rollingStatus.textContent = '正在加速...';
+            rollingProgressBar.style.width = '0%';
+            
+            // 获取未被抽中的愿望
+            let availableWishes = getAvailableWishes();
+            
+            if (availableWishes.length === 0) {
+                // 所有愿望都已被抽中，重置所有愿望的抽中状态
+                wishes.forEach(wish => {
+                    wish.drawn = false;
+                });
+                
+                // 保存到本地存储
+                saveWishes();
+                
+                // 重新获取可用的愿望
+                availableWishes = getAvailableWishes();
+                
+                if (availableWishes.length === 0) {
+                    alert('愿望池是空的，请先添加愿望！');
+                    lotteryRollingContainer.classList.remove('active');
+                    overlay.classList.remove('active');
+                    isRolling = false;
+                    return;
+                }
+            }
+            
+            // 随机打乱可用愿望的顺序
+            rollingWishes = shuffleArray(availableWishes);
+            
+            // 确保至少有一个循环所需的愿望数量
+            if (rollingWishes.length < 5) {
+                // 如果愿望太少，复制几次以创建足够的滚动内容
+                const repeatedWishes = [];
+                while (repeatedWishes.length < 20) {
+                    repeatedWishes.push(...rollingWishes);
+                }
+                rollingWishes = repeatedWishes.slice(0, 20); // 限制为20个
+            }
+            
+            // 创建滚动列表项
+            rollingWishes.forEach((wish, index) => {
+                const listItem = document.createElement('div');
+                listItem.className = 'rolling-item';
+                listItem.dataset.wishId = wish.id;
+                listItem.dataset.wishIndex = wishes.findIndex(w => w.id === wish.id);
+                
+                // 创建愿望内容（限制长度）
+                const content = document.createElement('div');
+                const maxLength = 60;
+                const displayText = wish.text.length > maxLength 
+                    ? wish.text.substring(0, maxLength) + '...' 
+                    : wish.text;
+                content.textContent = displayText;
+                
+                // 创建作者信息
+                const author = document.createElement('div');
+                author.className = 'rolling-item-author';
+                author.textContent = `—— ${wish.author}`;
+                
+                // 组装列表项
+                listItem.appendChild(content);
+                listItem.appendChild(author);
+                rollingList.appendChild(listItem);
+            });
+            
+            // 设置滚动列表高度
+            const totalHeight = rollingList.children.length * itemHeight;
+            rollingList.style.height = `${totalHeight}px`;
+            
+            // 设置初始位置：列表在容器上方（从上而下滚动）
+            rollingList.style.transform = `translateY(${0}px)`;
+            
+            // 更新计时器显示
+            rollingTimer.textContent = timeRemaining;
+            
+            // 清除之前的定时器
+            if (timerInterval) clearInterval(timerInterval);
+            if (scrollInterval) cancelAnimationFrame(scrollInterval);
+            
+            // 开始播放滚动音效（循环）
+            playSound(rollingSound, true);
+            
+            const startTime = Date.now();
+            const totalDuration = 10000; // 10秒
+            
+            // 开始计时器
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                rollingTimer.textContent = timeRemaining;
+                
+                // 更新进度条
+                const progress = ((10 - timeRemaining) / 10) * 100;
+                rollingProgressBar.style.width = `${progress}%`;
+                
+                // 更新滚动状态
+                if (timeRemaining >= 7) {
+                    rollingStatus.textContent = '正在加速...';
+                } else if (timeRemaining >= 3) {
+                    rollingStatus.textContent = '匀速滚动中...';
+                } else {
+                    rollingStatus.textContent = '正在减速...';
+                }
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                }
+            }, 1000);
+            
+            // 开始滚动动画
+            function scrollAnimation() {
+                const elapsedTime = Date.now() - startTime;
+                const remainingTime = totalDuration - elapsedTime;
+                
+                // 计算当前阶段和速度
+                scrollSpeed = calculateSpeed(elapsedTime / 1000);
+                
+                // 更新滚动位置（从上而下，增加translateY值）
+                scrollPosition += scrollSpeed;
+                
+                // 实现首尾相连循环：当滚动到末尾时，重置到开头
+                const maxScroll = totalHeight - 300; // 容器高度为300px
+                if (scrollPosition > maxScroll) {
+                    // 计算超出多少
+                    const overflow = scrollPosition - maxScroll;
+                    scrollPosition = overflow;
+                    
+                    // 重置列表位置，实现无缝循环
+                    rollingList.style.transition = 'none';
+                    rollingList.style.transform = `translateY(${-overflow}px)`;
+                    
+                    // 强制重排
+                    rollingList.offsetHeight;
+                    
+                    // 恢复过渡效果
+                    rollingList.style.transition = 'transform 0.1s ease-out';
+                }
+                
+                // 应用滚动位置
+                rollingList.style.transform = `translateY(${-scrollPosition}px)`;
+                
+                // 如果时间还没到，继续动画
+                if (elapsedTime < totalDuration) {
+                    scrollInterval = requestAnimationFrame(scrollAnimation);
+                } else {
+                    // 时间到，停止滚动
+                    stopSound(rollingSound); // 停止滚动音效
+                    
+                    // 计算最终选中的愿望
+                    // 指示器在容器中间（150px位置）
+                    const indicatorPosition = 150;
+                    
+                    // 计算在指示器位置的滚动距离
+                    const finalScrollPos = scrollPosition + indicatorPosition;
+                    
+                    // 计算对应的列表项索引
+                    const itemIndex = Math.floor(finalScrollPos / itemHeight) % rollingWishes.length;
+                    
+                    // 获取选中的愿望
+                    const selectedWish = rollingWishes[itemIndex];
+                    
+                    // 在原始愿望数组中查找对应的索引
+                    selectedWishIndex = wishes.findIndex(w => w.id === selectedWish.id);
+                    
+                    // 高亮显示选中的列表项
+                    const selectedItems = document.querySelectorAll('.rolling-item');
+                    if (itemIndex < selectedItems.length) {
+                        selectedItems[itemIndex].classList.add('active');
+                    }
+                    
+                    // 播放结果音效
+                    playSound(resultSound);
+                    
+                    // 延迟1.5秒后显示结果（给用户看高亮效果的时间）
+                    setTimeout(() => {
+                        finishLotteryRolling();
+                    }, 1500);
+                }
+            }
+            
+            // 开始动画循环
+            scrollInterval = requestAnimationFrame(scrollAnimation);
+        }
+        
+        // 完成抽奖滚动并显示结果
+        function finishLotteryRolling() {
+            // 隐藏滚动界面
+            lotteryRollingContainer.classList.remove('active');
+            overlay.classList.remove('active');
+            
+            // 检查是否找到了有效的愿望索引
+            if (selectedWishIndex === -1 || selectedWishIndex >= wishes.length) {
+                alert('抽奖失败，请重试！');
+                isRolling = false;
+                return;
+            }
+            
+            // 标记该愿望为已中奖
+            wishes[selectedWishIndex].drawn = true;
+            
+            // 保存到本地存储
+            saveWishes();
+            
+            // 创建烟花效果
+            createFireworks(20);
+            
+            // 显示选中的愿望
+            selectedWishContent.textContent = `"${wishes[selectedWishIndex].text}"`;
+            selectedWishAuthor.textContent = `—— ${wishes[selectedWishIndex].author}`;
+            
+            // 高亮显示对应的气泡
+            highlightBubble(selectedWishIndex);
+            
+            // 显示抽奖区域
+            lotterySection.classList.remove('hidden');
+            
+            // 更新愿望气泡显示（添加已中奖效果）
+            updateWishPool();
+            
+            // 重置滚动状态
+            isRolling = false;
+            
+            // 滚动到抽奖区域
+            setTimeout(() => {
+                lotterySection.scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        }
+        
+        // 高亮显示被抽中的气泡
+        function highlightBubble(index) {
+            if (index < 0 || index >= bubbles.length) return;
+            
+            const bubble = bubbles[index];
+            
+            // 暂停所有动画
+            const currentAnimation = bubble.style.animation;
+            bubble.style.animationPlayState = 'paused';
+            
+            // 被选中的气泡
+            bubble.style.boxShadow = 
+                'inset 0 0 30px rgba(255, 255, 255, 0.8), 0 0 30px #ff6b6b, 0 0 50px #ff6b6b';
+            bubble.style.zIndex = '100';
+            bubble.style.transform = 'scale(1.2)';
+            
+            // 3秒后恢复正常
+            setTimeout(() => {
+                bubble.style.boxShadow = 
+                    'inset 0 0 20px rgba(255, 255, 255, 0.5), 0 8px 25px rgba(0, 0, 0, 0.15), 0 0 0 3px #ffd700';
+                bubble.style.zIndex = '1';
+                bubble.style.transform = 'scale(1)';
+                bubble.style.animationPlayState = 'running';
+            }, 3000);
+        }
+        
+        // 页面切换
+        function showWishPool() {
+            submitPage.classList.add('hidden');
+            wishPoolPage.classList.remove('hidden');
+            loadWishes();
+        }
+        
+        function showSubmitPage() {
+            wishPoolPage.classList.add('hidden');
+            submitPage.classList.remove('hidden');
+        }
+        
+        // 事件监听
+        document.addEventListener('DOMContentLoaded', () => {
+            // 检查是否有愿望数据，如果没有则显示提交页面
+            const storedWishes = localStorage.getItem('newYearWishes');
+            if (storedWishes) {
+                showWishPool();
+            }
+            
+            // 调整愿望池容器高度，使其填满可用空间
+            adjustWishPoolHeight();
+        });
+        
+        wishForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nickname = document.getElementById('nickname').value.trim();
+            const wishText = document.getElementById('wish').value.trim();
+            
+            if (!nickname || !wishText) {
+                alert('请填写昵称和愿望内容！');
+                return;
+            }
+            
+            // 播放提交音效
+            playSound(submitSound);
+            
+            // 创建新愿望对象
+            const newWish = {
+                id: Date.now(),
+                author: nickname,
+                text: wishText,
+                color: getRandomColor(),
+                timestamp: new Date().toISOString(),
+                drawn: false // 初始未中奖
+            };
+            
+            // 添加到愿望数组
+            wishes.push(newWish);
+            
+            // 保存到本地存储
+            saveWishes();
+            
+            // 清空表单
+            wishForm.reset();
+            
+            // 切换到愿望池页面
+            showWishPool();
+            
+            // 创建欢迎烟花
+            createFireworks(10);
+        });
+        
+        addMoreBtn.addEventListener('click', showSubmitPage);
+        
+        lotteryBtn.addEventListener('click', () => {
+            if (wishes.length === 0) {
+                alert('愿望池是空的，请先添加愿望！');
+                return;
+            }
+            
+            // 检查是否还有未抽中的愿望
+            const availableWishes = getAvailableWishes();
+            if (availableWishes.length === 0) {
+                if (confirm('所有愿望都已被抽中！是否重置抽奖状态并重新开始？')) {
+                    // 重置所有愿望的抽中状态
+                    wishes.forEach(wish => {
+                        wish.drawn = false;
+                    });
+                    
+                    // 更新本地存储
+                    saveWishes();
+                    
+                    // 更新愿望池显示
+                    updateWishPool();
+                    
+                    // 开始抽奖滚动效果
+                    startLotteryRolling();
+                }
+                return;
+            }
+            
+            // 开始抽奖滚动效果
+            startLotteryRolling();
+        });
+        
+        drawAgainBtn.addEventListener('click', () => {
+            // 隐藏当前抽奖结果
+            lotterySection.classList.add('hidden');
+            
+            // 再次开始抽奖
+            lotteryBtn.click();
+        });
+        
+        closeLotteryBtn.addEventListener('click', () => {
+            lotterySection.classList.add('hidden');
+        });
+        
+        // 清空愿望池按钮点击事件
+        clearAllBtn.addEventListener('click', () => {
+            if (wishes.length === 0) {
+                alert('愿望池已经是空的了！');
+                return;
+            }
+            
+            // 显示确认弹窗
+            confirmationModal.classList.add('active');
+            overlay.classList.add('active');
+        });
+        
+        // 取消清空
+        cancelClearBtn.addEventListener('click', () => {
+            confirmationModal.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        // 确认清空
+        confirmClearBtn.addEventListener('click', clearAllWishes);
+        
+        // 关闭详情弹窗
+        closeDetailsBtn.addEventListener('click', () => {
+            bubblePopup.classList.remove('active');
+            overlay.classList.remove('active');
+            currentWishId = null;
+        });
+        
+        // 删除愿望按钮
+        deleteWishBtn.addEventListener('click', deleteCurrentWish);
+        
+        overlay.addEventListener('click', () => {
+            bubblePopup.classList.remove('active');
+            overlay.classList.remove('active');
+            confirmationModal.classList.remove('active');
+            lotteryRollingContainer.classList.remove('active');
+            currentWishId = null;
+            
+            // 如果正在滚动，停止滚动
+            if (isRolling) {
+                if (scrollInterval) cancelAnimationFrame(scrollInterval);
+                if (timerInterval) clearInterval(timerInterval);
+                stopSound(rollingSound);
+                isRolling = false;
+            }
+        });
+        
+        // 窗口大小改变时重新调整气泡位置和容器高度
+        window.addEventListener('resize', () => {
+            adjustWishPoolHeight();
+            
+            if (wishes.length > 0) {
+                // 重新排列气泡
+                rearrangeBubbles();
+                
+                // 重新设置气泡定时器
+                bubbles.forEach((bubble, index) => {
+                    setupBubbleFadeCycle(bubble, index);
+                });
+            }
+        });
+        
+        // 调整愿望池容器高度
+        function adjustWishPoolHeight() {
+            // 保持容器填充可用空间
+            const container = document.querySelector('.container');
+            
+            if (container) {
+                // 计算可用高度
+                const availableHeight = window.innerHeight - 40; // 减去body的padding
+                container.style.height = `${availableHeight}px`;
+            }
+        }
+        
+        // 初始化：加载愿望数据
+        loadWishes();
+        
+        // 如果直接访问愿望池页面，也显示内容
+        if (wishes.length > 0) {
+            showWishPool();
+        }
+        
+        // 每30秒重新排列一次气泡，避免重叠
+        setInterval(() => {
+            if (wishes.length > 0) {
+                rearrangeBubbles();
+            }
+        }, 30000);
+    </script>
+</body>
 </html>
